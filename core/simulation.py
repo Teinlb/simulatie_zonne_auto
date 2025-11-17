@@ -79,7 +79,7 @@ class Simulation:
             distance += self.speed * self.dt
             t += self.dt
 
-            # safety: break if negative battery
+            # end with negative battery
             if self.battery_energy_wh <= 0:
                 break
 

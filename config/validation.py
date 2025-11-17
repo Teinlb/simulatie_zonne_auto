@@ -40,7 +40,7 @@ VALIDATION_RULES: Dict[str, Tuple[callable, str]] = {
     "max_simulation_time_h": (validate_range(1, 168), "Must be between 1 and 168 hours"),
     
     # Vehicle parameters
-    "vehicle_mass_kg": (validate_range(500, 5000), "Must be between 500 and 5000 kg"),
+    "vehicle_mass_kg": (validate_range(100, 5000), "Must be between 500 and 5000 kg"),
     "frontal_area_m2": (validate_range(0.5, 5.0), "Must be between 0.5 and 5.0 m²"),
     "drag_coefficient": (validate_range(0.1, 1.0), "Must be between 0.1 and 1.0"),
     "rolling_resistance": (validate_range(0.001, 0.1), "Must be between 0.001 and 0.1"),

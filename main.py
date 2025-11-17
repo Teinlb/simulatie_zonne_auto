@@ -8,7 +8,7 @@ def main():
     parser = argparse.ArgumentParser(description="Solar Car Range Simulator")
     
     # Basic parameters
-    parser.add_argument("--profile", choices=["standard", "solar_race", "performance"],
+    parser.add_argument("--profile", choices=["tesla_model_3", "nissan_leaf", "lightyear_0", "stella_vie", "nuna_race"],
                        help="Load a predefined configuration profile")
     parser.add_argument("--speed", type=float,
                        help="Target speed in km/h")
