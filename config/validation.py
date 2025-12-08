@@ -57,7 +57,6 @@ VALIDATION_RULES: Dict[str, Tuple[callable, str]] = {
     "battery_capacity_wh": (validate_positive(), "Must be positive"),
     "battery_efficiency": (validate_range(0.5, 1.0), "Must be between 0.5 and 1.0"),
     "battery_discharge_limit_pct": (validate_range(0, 30), "Must be between 0 and 30%"),
-    "initial_charge_pct": (validate_percentage(), "Must be between 0 and 100%"),
     
     # Solar panel parameters
     "panel_area_m2": (validate_range(0, 10), "Must be between 0 and 10 m²"),

@@ -28,7 +28,7 @@ def calc_rolling_resistance_power(speed_m_s: float) -> float:
 
 
 def calc_slope_power(speed_m_s: float, slope_rad: float) -> float:
-    """Power (W) to climb a slope of angle slope_rad at speed v.
+    """Calculate power (W) to climb a slope of angle slope_rad at speed v.
 
     P = m * g * v * sin(slope)
     """
@@ -36,18 +36,28 @@ def calc_slope_power(speed_m_s: float, slope_rad: float) -> float:
     cfg = config.get_config()
     return cfg["vehicle_mass_kg"] * g * speed_m_s * math.sin(slope_rad)
 
+def calc_acceleration_power(speed_m_s: float, acceleration_m_s2: float) -> float:
+    """Calculate power (W) to accelerate at acceleration a.
 
-def calc_total_consumption(speed_m_s: float, slope_rad: float) -> float:
+    P = m * a * v
+    """
+    
+    cfg = config.get_config()
+    return cfg["vehicle_mass_kg"] * acceleration_m_s2 * speed_m_s
+
+
+def calc_total_consumption(speed_m_s: float, slope_rad: float, acceleration_m_s2: float) -> float:
     """Estimate total propulsion + auxiliaries power draw (W).
 
     This function sums aerodynamic drag, rolling resistance, slope
-    contributions and divides by drivetrain efficiency.
+    contributions, acceleration and divides by drivetrain efficiency.
     """
     cfg = config.get_config()
     
     air = calc_air_drag_power(speed_m_s)
     roll = calc_rolling_resistance_power(speed_m_s)
     slope = calc_slope_power(speed_m_s, slope_rad)
+    accel = calc_acceleration_power(speed_m_s, acceleration_m_s2)
     
     # Apply wind effects if enabled
     if cfg.get("enable_wind_effects", False):
@@ -57,7 +67,7 @@ def calc_total_consumption(speed_m_s: float, slope_rad: float) -> float:
         relative_speed = speed_m_s - (wind_speed * math.cos(wind_direction_rad))
         air = calc_air_drag_power(relative_speed)
 
-    propulsion = air + roll + slope
+    propulsion = air + roll + slope + accel
 
     # Account for drivetrain losses
     propulsion_electrical = propulsion / cfg["drivetrain_efficiency"]

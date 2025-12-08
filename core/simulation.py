@@ -14,18 +14,20 @@ class Simulation:
 
     def __init__(self) -> None:
         cfg = config.get_config()
+
+        print(cfg)
         
         self.dt = cfg["time_step_s"]
         self.speed = cfg["target_speed_kmh"] / 3.6  # convert to m/s
         self.slope = radians(cfg["slope_deg"])
+        self.accel = cfg["acceleration_m_s2"]
         
         # energy in Wh
-        initial_charge = cfg["initial_charge_pct"] / 100.0
-        self.battery_energy_wh = cfg["battery_capacity_wh"] * initial_charge
+        available_capacity_pct = cfg["available_capacity_pct"] / 100.0
+        self.battery_energy_wh = cfg["battery_capacity_wh"] * available_capacity_pct
         
         # Simulation limits
         self.max_time = cfg["max_simulation_time_h"] * 3600  # convert to seconds
-        self.battery_limit = cfg["battery_capacity_wh"] * (cfg["battery_discharge_limit_pct"] / 100.0)
         
         # logs
         self.times_s: List[float] = []
@@ -43,12 +45,12 @@ class Simulation:
         distance = 0.0
         cfg = config.get_config()
 
-        while t < self.max_time and self.battery_energy_wh > self.battery_limit:
+        while t < self.max_time and self.battery_energy_wh > 0:
             # solar input (W)
             solar_power_w = calc_solar_input(cfg["solar_irradiance_w_m2"])
 
             # consumption (W)
-            consumption_w = calc_total_consumption(self.speed, self.slope)
+            consumption_w = calc_total_consumption(self.speed, self.slope, self.accel)
 
             net_power_w = solar_power_w - consumption_w
 

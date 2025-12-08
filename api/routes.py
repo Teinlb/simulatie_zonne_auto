@@ -7,34 +7,27 @@ from api.validation import validate_simulation_params
 api_bp = Blueprint('api', __name__)
 
 @api_bp.route('/config', methods=['GET'])
-def get_config():
-    """Get current configuration."""
-    return jsonify(config.get_config())
-
-@api_bp.route('/config/profiles', methods=['GET'])
-def get_profiles():
-    """Get available configuration profiles."""
-    from config.profiles import AVAILABLE_PROFILES
-    return jsonify(list(AVAILABLE_PROFILES.keys()))
-
-@api_bp.route('/config/profile/<name>', methods=['POST'])
-def load_profile(name):
-    """Load a specific configuration profile."""
+def get_presets():
+    """Return available presets and their categories (for frontend)."""
     try:
-        config.load_profile(name)
-        return jsonify({"message": f"Profile {name} loaded successfully", "config": config.get_config()})
-    except ValueError as e:
-        return jsonify({"error": str(e)}), 400
+        from presets.presets import get_raw_presets
+        data = get_raw_presets()
+        return jsonify(data)
+    except Exception as e:
+        # On error return empty structure rather than failing the whole API
+        return jsonify({"categories": {}, "default": {}, "error": str(e)}), 500
 
-@api_bp.route('/config', methods=['PUT'])
+@api_bp.route('/update', methods=['PUT'])
 def update_config():
     """Update configuration parameters."""
     try:
         params = request.get_json()
         if not params:
             return jsonify({"error": "No parameters provided"}), 400
-            
-        config.update(params)
+        
+        validated_params = validate_simulation_params(params)
+
+        config.update(validated_params)
         return jsonify({"message": "Configuration updated successfully", "config": config.get_config()})
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
@@ -79,7 +72,6 @@ def run_simulation():
                     "unit": "km/h"
                 },
                 "battery_status": {
-                    "initial": round(cfg["initial_charge_pct"], 1),
                     "final": round(final_battery_pct, 1),
                     "unit": "%"
                 },

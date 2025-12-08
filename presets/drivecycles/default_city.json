@@ -1,0 +1,9 @@
+{
+  "name": "Default City",
+  "description": "A short example drivecycle: alternating idle and low-speed segments (speeds in km/h).",
+  "time_step_s": 1,
+  "speeds_kmh": [
+    0, 0, 10, 20, 30, 20, 10, 0, 0, 0,
+    15, 25, 30, 25, 15, 0, 0, 0, 0, 0
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "categories": {
+    "drivecycle": [
+      {
+        "id": "cruising_speed",
+        "name": "Cruising Speed",
+        "type": "constant",
+        "description": "Eenvoudig constant snelheidsprofiel",
+        "speed_m_s": 20.0
+      },
+      {
+        "id": "wltp_cycle",
+        "name": "Wltp Cycle",
+        "type": "cycle",
+        "description": "Stadsprofiel met verschillende snelheden",
+        "ref": "drivecycles/wltp.csv"
+      }
+    ],
+    "vehicle": [
+      {
+        "id": "lightyear_0",
+        "name": "Lightyear 0",
+        "values": {
+          "vehicle_mass_kg": 1575.0,
+          "frontal_area_m2": 2.0,
+          "drag_coefficient": 0.175,
+          "rolling_resistance": 0.008,
+          "battery_capacity_wh": 60000.0,
+          "panel_area_m2": 5.0,
+          "panel_efficiency": 0.22
+        }
+      },
+      {
+        "id": "stella_vie",
+        "name": "Stella Vie",
+        "values": {
+          "vehicle_mass_kg": 375.0,
+          "frontal_area_m2": 1.7,
+          "drag_coefficient": 0.11,
+          "rolling_resistance": 0.004,
+          "battery_capacity_wh": 15000.0,
+          "panel_area_m2": 5.0,
+          "panel_efficiency": 0.243
+        }
+      }
+    ],
+    "environment": [
+      {
+        "id": "standard_day",
+        "name": "Standard Day",
+        "values": {
+          "solar_irradiance_w_m2": 1000.0,
+          "ambient_temperature_c": 25.0,
+          "wind_speed_ms": 0.0,
+          "slope_deg": 0.0
+        }
+      },
+      {
+        "id": "cloudy",
+        "name": "Cloudy",
+        "values": {
+          "solar_irradiance_w_m2": 400.0,
+          "ambient_temperature_c": 20.0,
+          "wind_speed_ms": 2.0,
+          "slope_deg": 0.0
+        }
+      }
+    ]
+  },
+  "default": {
+    "name": "Default Combined",
+    "drivecycle": "cruising_speed",
+    "vehicle": "lightyear_0",
+    "environment": "standard_day"
+  },
+  "other_settings": {
+    "max_simulation_time_h": 24,
+    "time_step_s": 1,
+    "available_capacity_pct": 100.0,
+    "temperature_effects": true,
+    "include_wind_effects": false,
+    "air_density_kg_m3": 1.225,
+    "regenerative_braking_efficiency": 0.7,
+    "acceleration_m_s2": 0.0,
+    "drivetrain_efficiency": 0.9,
+    "auxiliary_power_w": 200.0,
+    "battery_efficiency": 0.95
+  }
+}

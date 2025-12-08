@@ -1,0 +1,46 @@
+	Drive Cycle
+Dropdown with:
+- Constant v
+- Preset cycles (wltp)
+- Upload cycle
+
+
+	Vehicle
+mass 		(kg, o)
+cd		(- , d)
+cr		(- , d)
+l		(m , s)
+b		(m , s)
+h		(m , s)
+vormingsfactor	(- , d)
+
+battery_capacity(wH, s)
+battery_use	(- , s) (2d)
+battery_eff	(- , o)
+
+panel_area	(m2, s)
+panel_eff	(- , o)
+
+drivetrain_eff	(- , o)
+auxiliary_pow	(w , o)
+regenerative_eff(- , o)
+
+
+	Environment
+temperature	(C   , s)
+solar_irradiance(w_m2, s)
+slope		(deg , s)
+air_density	(kgm3, o)
+wind_speed	(ms  , s)
+wind_direction	(deg , s)
+
+
+	Simulation
+time_step	(s , d)
+max_sim_time	(h , o)
+
+
+
+Coms
+- Vehicle + env presets
+- Info per variable (meaning + use (energy_balance))

@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.0] - 2025-12-08
+### Added
+- Added a web module, acceleration power, presets json
+
 ## [2.2] - 2025-11-17
 ### Added
 - Added config profiles, fixed code structures
