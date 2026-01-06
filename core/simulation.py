@@ -4,6 +4,7 @@ from math import radians
 from config import config
 from core.energy_balance import calc_solar_input, calc_total_consumption
 from core.results import Results
+from core.drivecycle import load_cycle_from_presets_ref, DriveCycle
 
 
 class Simulation:
@@ -16,11 +17,29 @@ class Simulation:
         cfg = config.get_config()
 
         print(cfg)
-        
         self.dt = cfg["time_step_s"]
-        self.speed = cfg["target_speed_kmh"] / 3.6  # convert to m/s
-        self.slope = radians(cfg["slope_deg"])
-        self.accel = cfg["acceleration_m_s2"]
+        self.slope = radians(cfg.get("slope_deg", 0.0))
+
+        # Drive mode: either constant speed or cycle
+        self.drive_mode = cfg.get("drivecycle_type")
+        self.drivecycle: DriveCycle | None = None
+
+        if self.drive_mode == "constant":
+            # target_speed_kmh expected in config for constant mode
+            self.speed = cfg.get("target_speed_kmh", 0.0) / 3.6  # convert to m/s
+            self.accel = cfg.get("acceleration_m_s2", 0.0)
+        elif self.drive_mode == "cycle":
+            # expect relative ref like 'drivecycles/WLTP.csv'
+            ref = cfg.get("drivecycle_ref")
+            if not ref:
+                raise ValueError("Drivecycle mode selected but no 'drivecycle_ref' provided in config")
+            self.drivecycle = load_cycle_from_presets_ref(ref)
+            # initial values from cycle at t=0
+            v0, a0 = self.drivecycle.sample(0.0)
+            self.speed = v0
+            self.accel = a0
+        else:
+            raise ValueError(f"Unknown drive mode: {self.drive_mode}")
         
         # energy in Wh
         available_capacity_pct = cfg["available_capacity_pct"] / 100.0
@@ -49,8 +68,15 @@ class Simulation:
             # solar input (W)
             solar_power_w = calc_solar_input(cfg["solar_irradiance_w_m2"])
 
+            # get current speed and accel (depending on mode)
+            if self.drive_mode == "cycle" and self.drivecycle is not None:
+                speed_m_s, accel_m_s2 = self.drivecycle.sample(t)
+            else:
+                speed_m_s = self.speed
+                accel_m_s2 = self.accel
+
             # consumption (W)
-            consumption_w = calc_total_consumption(self.speed, self.slope, self.accel)
+            consumption_w = calc_total_consumption(speed_m_s, self.slope, accel_m_s2)
 
             net_power_w = solar_power_w - consumption_w
 
@@ -77,8 +103,8 @@ class Simulation:
             self.solar_w.append(solar_power_w)
             self.consumption_w.append(consumption_w)
 
-            # advance
-            distance += self.speed * self.dt
+            # advance distance using current speed
+            distance += speed_m_s * self.dt
             t += self.dt
 
             # end with negative battery

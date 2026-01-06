@@ -1,8 +1,8 @@
 """API routes for the solar car simulation."""
 from flask import Blueprint, jsonify, request
 from config import config
+from config.validation import validate_config
 from core import Simulation
-from api.validation import validate_simulation_params
 
 api_bp = Blueprint('api', __name__)
 
@@ -25,7 +25,7 @@ def update_config():
         if not params:
             return jsonify({"error": "No parameters provided"}), 400
         
-        validated_params = validate_simulation_params(params)
+        validated_params = validate_config(params)
 
         config.update(validated_params)
         return jsonify({"message": "Configuration updated successfully", "config": config.get_config()})
@@ -40,7 +40,7 @@ def run_simulation():
         
         # Validate simulation-specific parameters
         if params:
-            params = validate_simulation_params(params)
+            params = validate_config(params)
             config.update(params)
             
         # Create and run simulation

@@ -83,10 +83,5 @@ def calc_solar_input(irradiance_w_m2: float) -> float:
     cfg = config.get_config()
     base_power = irradiance_w_m2 * cfg["panel_area_m2"] * cfg["panel_efficiency"]
     
-    if cfg.get("enable_thermal_model", False):
-        # Apply temperature effects if thermal model is enabled
-        temp_diff = cfg["ambient_temperature_c"] - 25  # Difference from standard test conditions
-        temp_loss = temp_diff * cfg["panel_temperature_coefficient"]
-        base_power *= (1 + temp_loss)
     
     return base_power

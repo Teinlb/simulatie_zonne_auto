@@ -13,7 +13,7 @@
         "name": "Wltp Cycle",
         "type": "cycle",
         "description": "Stadsprofiel met verschillende snelheden",
-        "ref": "drivecycles/wltp.csv"
+        "ref": "drivecycles/WLTP.csv"
       }
     ],
     "vehicle": [
@@ -77,8 +77,8 @@
     "max_simulation_time_h": 24,
     "time_step_s": 1,
     "available_capacity_pct": 100.0,
-    "temperature_effects": true,
-    "include_wind_effects": false,
+    "enable_thermal_model": true,
+    "enable_wind_effects": false,
     "air_density_kg_m3": 1.225,
     "regenerative_braking_efficiency": 0.7,
     "acceleration_m_s2": 0.0,
