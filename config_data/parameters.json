@@ -1,0 +1,314 @@
+{
+  "time_step_s": {
+    "default": 1.0,
+    "constraints": {
+      "min": 0.01,
+      "max": 10.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Time step (s)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "max_simulation_time_h": {
+    "default": 24.0,
+    "constraints": {
+      "min": 0.1,
+      "max": 168.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Max simulation time (h)",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "vehicle_mass_kg": {
+    "default": 1000.0,
+    "constraints": {
+      "min": 50.0,
+      "max": 5000.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Vehicle mass (kg)",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "frontal_area_m2": {
+    "default": 2.0,
+    "constraints": {
+      "min": 0.1,
+      "max": 10.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Frontal area (m²)",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "drag_coefficient": {
+    "default": 0.2,
+    "constraints": {
+      "min": 0.01,
+      "max": 2.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Drag coefficient (Cd)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "rolling_resistance": {
+    "default": 0.01,
+    "constraints": {
+      "min": 0.0001,
+      "max": 0.5,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Rolling resistance (Cr)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "air_density_kg_m3": {
+    "default": 1.225,
+    "constraints": {
+      "min": 0.5,
+      "max": 2.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Air density (kg/m³)",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "slope_deg": {
+    "default": 0.0,
+    "constraints": {
+      "min": -45.0,
+      "max": 45.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Road slope (°)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "solar_irradiance_w_m2": {
+    "default": 1000.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 1500.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Solar irradiance (W/m²)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "ambient_temperature_c": {
+    "default": 25.0,
+    "constraints": {
+      "min": -50.0,
+      "max": 80.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Ambient temperature (°C)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "wind_speed_ms": {
+    "default": 0.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 60.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Wind speed (m/s)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "wind_direction_deg": {
+    "default": 0.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 360.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Wind direction (°)",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "battery_capacity_wh": {
+    "default": 20000.0,
+    "constraints": {
+      "min": 1.0,
+      "max": 200000.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Battery capacity (Wh)",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "battery_efficiency": {
+    "default": 0.95,
+    "constraints": {
+      "min": 0.01,
+      "max": 1.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Battery efficiency",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "available_capacity_pct": {
+    "default": 100.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 100.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Available battery capacity",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "initial_charge_pct": {
+    "default": 100.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 100.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Initial state of charge",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "panel_area_m2": {
+    "default": 5.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 50.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Panel area",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "panel_efficiency": {
+    "default": 0.22,
+    "constraints": {
+      "min": 0.01,
+      "max": 1.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Panel efficiency",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "panel_temperature_coefficient": {
+    "default": -0.003,
+    "constraints": {
+      "min": -0.05,
+      "max": 0.05,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Panel temperature coefficient",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "target_speed_kmh": {
+    "default": 50.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 300.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Target speed",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "auxiliary_power_w": {
+    "default": 200.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 10000.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Auxiliary power",
+      "widget": "input",
+      "hidden": false
+    }
+  },
+  "drivetrain_efficiency": {
+    "default": 0.9,
+    "constraints": {
+      "min": 0.01,
+      "max": 1.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Drivetrain efficiency",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "acceleration_m_s2": {
+    "default": 0.0,
+    "constraints": {
+      "min": -50.0,
+      "max": 50.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Acceleration",
+      "widget": "slider",
+      "hidden": false
+    }
+  },
+  "regenerative_braking_efficiency": {
+    "default": 0.0,
+    "constraints": {
+      "min": 0.0,
+      "max": 1.0,
+      "type": "float"
+    },
+    "ui": {
+      "label": "Regenerative braking efficiency",
+      "widget": "slider",
+      "hidden": false
+    }
+  }
+}
